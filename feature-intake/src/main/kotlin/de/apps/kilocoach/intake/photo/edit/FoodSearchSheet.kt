@@ -1,5 +1,5 @@
 // Diese Datei zeigt das Sheet „Lebensmittel wählen“ der Bearbeiten-Seite: Suchfeld, Trefferliste (Name, kcal/100 g) und das Feld „Eigener Wert kcal/100 g“ mit „Übernehmen“.
-// Titel, Suchfeld und Gramm-Feld bleiben oben stehen, die Trefferliste (LazyColumn, bis 200 Treffer, D-106) scrollt für sich und „Eigener Wert“ bleibt darunter sichtbar. Suchfeld und Trefferliste liegen als FoodSearchField/FoodResultList getrennt, damit das Getränke-Sheet (drinks/DrinkCatalogSheet.kt, D-106) sie ohne Gramm- und Eigenwert-Feld nutzt.
+// Titel, Suchfeld und Gramm-Feld bleiben oben stehen, die Trefferliste (LazyColumn, bis 200 Treffer, D-106) scrollt für sich, ohne das Sheet zu schließen (keepSheetOpen), und „Eigener Wert“ bleibt darunter sichtbar. Suchfeld und Trefferliste liegen als FoodSearchField/FoodResultList getrennt, damit das Getränke-Sheet (drinks/DrinkCatalogSheet.kt, D-106) sie ohne Gramm- und Eigenwert-Feld nutzt.
 // Im Hinzufügen-Modus steht unter der Suche das Gramm-Feld mit „Hinzufügen“ und Live-Hinweis „= N kcal“; eine Wahl ohne Gramm wird markiert und beim Bestätigen (Done oder Button) hinzugefügt. Zustand und Suche (300 ms Entprellung) liegen im PhotoViewModel (FoodSheetState), damit das Sheet die Rotation übersteht; ComponentEditScreen öffnet es.
 package de.apps.kilocoach.intake.photo.edit
 
@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import de.apps.kilocoach.domain.food.FoodCatalog
 import de.apps.kilocoach.domain.food.FoodItem
 import de.apps.kilocoach.intake.R
+import de.apps.kilocoach.intake.keepSheetOpen
 import de.apps.kilocoach.intake.photo.FoodSheetState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -125,7 +126,7 @@ internal fun FoodSearchField(query: String, onQuery: (String) -> Unit, label: St
  */
 @Composable
 internal fun FoodResultList(results: List<FoodItem>, query: String, selectedCode: String?, onPick: (FoodItem) -> Unit, modifier: Modifier = Modifier) {
-    LazyColumn(modifier = modifier.fillMaxWidth()) {
+    LazyColumn(modifier = modifier.fillMaxWidth().keepSheetOpen()) {
         if (results.isEmpty() && query.isNotBlank()) {
             item {
                 Text(stringResource(R.string.intake_food_search_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

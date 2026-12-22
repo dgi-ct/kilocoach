@@ -1,6 +1,6 @@
 // Diese Datei zeigt das Sheet „Gericht hinzufügen“ im Modus „Liste“ (D-113): Titel, Suchfeld und alphabetische Liste der Nicht-Favoriten mit Herkunftssymbol, Name, kcal und Stern.
 // Die Gerichte und der Suchtext kommen aus DishListViewModel (über DishList); ein Tipp auf die Zeile ruft onPick (Eintrag für den Tag) auf und schließt das Sheet, der Stern macht das Gericht zum Favoriten.
-// Aufbau und Suchfeld (FoodSearchField) wie DrinkPickSheet.
+// Aufbau, Suchfeld (FoodSearchField) und Scrollverhalten (keepSheetOpen) wie DrinkPickSheet.
 package de.apps.kilocoach.intake.dishes
 
 import androidx.compose.foundation.clickable
@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import de.apps.kilocoach.domain.model.Dish
 import de.apps.kilocoach.intake.OriginIcon
 import de.apps.kilocoach.intake.R
+import de.apps.kilocoach.intake.keepSheetOpen
 import de.apps.kilocoach.intake.photo.edit.FoodSearchField
 import de.apps.kilocoach.intake.toOriginIcon
 import de.apps.kilocoach.ui.components.KcalText
@@ -45,7 +46,7 @@ internal fun DishPickSheet(
         ) {
             Text(stringResource(R.string.intake_dish_pick), style = MaterialTheme.typography.titleMedium)
             FoodSearchField(search, onSearchChange, stringResource(R.string.intake_dish_pick_search))
-            LazyColumn(Modifier.weight(1f, fill = false)) {
+            LazyColumn(Modifier.weight(1f, fill = false).keepSheetOpen()) {
                 items(dishes, key = { it.id }) { dish ->
                     ListItem(
                         modifier = Modifier.clickable {

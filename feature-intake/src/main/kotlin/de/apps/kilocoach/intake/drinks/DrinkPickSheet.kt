@@ -1,6 +1,6 @@
 // Diese Datei zeigt das Sheet „Getränk hinzufügen“ im Reiter Getränke (D-110): Titel, Suchfeld und alphabetische Liste der übrigen Getränke mit Name und kcal/l.
 // Die Suche ist ein einfacher Teiltext-Filter über den Namen ohne Groß-/Kleinschreibung; ein Tipp ruft onPick auf und schließt das Sheet. DrinksTab öffnet es mit DrinksUiState.addable.
-// Das Suchfeld ist FoodSearchField aus photo/edit, wie im DrinkCatalogSheet.
+// Das Suchfeld ist FoodSearchField aus photo/edit, wie im DrinkCatalogSheet; Scrollen in der Liste schließt das Sheet nicht (keepSheetOpen).
 package de.apps.kilocoach.intake.drinks
 
 import androidx.compose.foundation.clickable
@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.apps.kilocoach.domain.model.DrinkType
 import de.apps.kilocoach.intake.R
+import de.apps.kilocoach.intake.keepSheetOpen
 import de.apps.kilocoach.intake.photo.edit.FoodSearchField
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,7 +42,7 @@ internal fun DrinkPickSheet(types: List<DrinkType>, onPick: (String) -> Unit, on
         ) {
             Text(stringResource(R.string.drinks_pick_title), style = MaterialTheme.typography.titleMedium)
             FoodSearchField(query, { query = it }, stringResource(R.string.drinks_pick_search))
-            LazyColumn(Modifier.weight(1f, fill = false)) {
+            LazyColumn(Modifier.weight(1f, fill = false).keepSheetOpen()) {
                 items(shown, key = { it.id }) { type ->
                     ListItem(
                         modifier = Modifier.clickable {
