@@ -1,6 +1,6 @@
 // Diese Testdatei prüft mit Robolectric und Compose-Test, dass sich das Sheet „Zutat hinzufügen“ beim Scrollen der Trefferliste nicht schließt.
 // Eingaben sind ein fester FoodSheetState mit 60 Treffern und Wischgesten auf Liste und Titel; gezählt werden die Aufrufe von onDismiss.
-// Sie sichert Modifier.keepSheetOpen (SheetListScroll.kt), den auch die Sheets für Getränke und Gerichte nutzen.
+// Sie sichert ListSheet (ListSheet.kt), das auch die Sheets für Getränke und Gerichte nutzen.
 package de.apps.kilocoach.intake.photo.edit
 
 import androidx.compose.material3.MaterialTheme
@@ -65,10 +65,12 @@ class FoodSearchSheetScrollTest {
         rule.onNodeWithText("Treffer 1").assertDoesNotExist()
     }
 
-    @Test fun `Wischen nach unten auf dem Titel schliesst das Sheet weiterhin`() {
+    @Test fun `Wischen nach unten auf Titel und Suchfeld schliesst das Sheet nicht`() {
         show()
-        rule.onNodeWithText("Zutat hinzufügen").performTouchInput { swipeDown(startY = 0f, endY = 1500f, durationMillis = 100) }
-        rule.waitForIdle()
-        assertEquals(1, dismissed)
+        for (text in listOf("Zutat hinzufügen", "Suche im BLS")) {
+            rule.onNodeWithText(text).performTouchInput { swipeDown(startY = 0f, endY = 1500f, durationMillis = 100) }
+            rule.waitForIdle()
+        }
+        assertEquals(0, dismissed)
     }
 }
